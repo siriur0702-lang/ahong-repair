@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阿弘師傅｜台南山區居家修繕・水電冷氣木工油漆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange:    #F97316;
+      --orange-bg: #FFF0E5;
+      --dark:      #292929;
+      --text:      #292929;
+      --gray:      #77736D;
+      --light:     #FFFCF7;
+      --beige:     #F5F1EA;
+      --border:    #EAE4D8;
+      --white:     #FFFFFF;
+      --green:     #06C755;
+      --r-card:    12px;
+      --r-btn:     10px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--light); color: var(--text);
+      line-height: 1.7; overflow-x: hidden;
+    }
+
+    /* ═══ 導覽列 ═══ */
+    .navbar {
+      position: sticky; top: 0; z-index: 300;
+      background: rgba(255,252,247,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      max-width: 1040px; margin: 0 auto;
+      padding: 0 24px; height: 62px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--orange);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .nav-brand-name { font-size: 0.95rem; font-weight: 900; color: var(--dark); }
+    .nav-brand-sub  { font-size: 0.58rem; color: var(--gray); display: block; }
+    .nav-links {
+      display: flex; gap: 2px; list-style: none;
+      flex: 1; justify-content: center;
+    }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 600; color: var(--gray);
+      text-decoration: none; padding: 6px 11px; border-radius: 8px;
+      transition: color 0.15s, background 0.15s; white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--orange); background: var(--orange-bg); }
+    .nav-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .nav-btn {
+      padding: 9px 18px; border-radius: var(--r-btn);
+      font-size: 0.8rem; font-weight: 800; text-decoration: none;
+      white-space: nowrap; transition: opacity 0.15s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .nav-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .nav-call { background: var(--orange); color: white; }
+    .nav-line { background: var(--green); color: white; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; border-radius: 8px; transition: background 0.15s;
+    }
+    .hamburger:hover { background: var(--beige); }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--dark); border-radius: 2px; transition: all 0.25s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 62px; left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08); z-index: 299;
+      padding: 8px 0 20px;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; padding: 13px 28px;
+      font-size: 0.95rem; font-weight: 600; color: var(--dark);
+      text-decoration: none; border-bottom: 1px solid var(--border);
+      transition: background 0.1s, color 0.1s;
+    }
+    .mobile-menu a:last-of-type { border: none; }
+    .mobile-menu a:hover { background: var(--beige); color: var(--orange); }
+    .mm-call {
+      display: block; margin: 14px 24px 0;
+      background: var(--orange); color: white !important;
+      text-align: center; padding: 13px; border-radius: var(--r-btn);
+      font-weight: 800 !important; font-size: 0.9rem; text-decoration: none;
+      border: none !important;
+    }
+    .mm-call:hover { opacity: 0.88; }
+    @media (max-width: 740px) {
+      .nav-links, .nav-line { display: none; }
+      .nav-call { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (min-width: 741px) { .mobile-menu { display: none !important; } }
+
+    /* ═══ Hero ═══ */
+    .hero-wrap {
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero {
+      max-width: 1040px; margin: 0 auto;
+      padding: 56px 24px 64px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: center;
+    }
+    @media (max-width: 740px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 24px 48px; gap: 32px; }
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+      color: var(--orange); background: var(--orange-bg);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 900; color: var(--dark);
+      line-height: 1.18; letter-spacing: -0.5px;
+    }
+    .hero h1 em { color: var(--orange); font-style: normal; }
+    .hero-desc {
+      margin-top: 16px; font-size: 0.95rem; color: var(--gray);
+      line-height: 1.9;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .htag {
+      font-size: 0.75rem; font-weight: 600; color: var(--gray);
+      border: 1.5px solid var(--border); padding: 5px 13px;
+      border-radius: 8px; background: var(--white);
+    }
+    .htag.hot {
+      background: var(--orange-bg); border-color: var(--orange); color: var(--orange);
+    }
+    .hero-ctas { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+    .hcta {
+      padding: 14px 26px; border-radius: var(--r-btn);
+      font-size: 0.92rem; font-weight: 800; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .hcta:hover { transform: translateY(-2px); opacity: 0.88; }
+    .hcta-o { background: var(--orange); color: white; }
+    .hcta-g { background: var(--green); color: white; }
+    .hero-fine { margin-top: 12px; font-size: 0.72rem; color: #C5C0BB; }
+    .hero-img {
+      border-radius: var(--r-card); overflow: hidden;
+      aspect-ratio: 4/5; background: var(--beige);
+    }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 740px) { .hero-img { order: -1; aspect-ratio: 4/3; } }
+
+    /* ═══ 數字條 ═══ */
+    .statsbar {
+      background: var(--beige);
+      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 480px) { .statsbar { grid-template-columns: repeat(2, 1fr); } }
+    .stat-item {
+      padding: 24px 16px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    @media (max-width: 480px) {
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3), .stat-item:nth-child(4) { border-top: 1px solid var(--border); }
+      .stat-item:nth-child(4) { border-right: none; }
+    }
+    .stat-n { font-size: 1.5rem; font-weight: 900; color: var(--dark); line-height: 1; }
+    .stat-n em { color: var(--orange); font-style: normal; }
+    .stat-l { font-size: 0.72rem; color: var(--gray); margin-top: 5px; }
+
+    /* ═══ 通用 Section ═══ */
+    .sec { padding: 80px 24px; }
+    .sec-inner { max-width: 1040px; margin: 0 auto; }
+    .sec-hd { margin-bottom: 48px; }
+    .sec-label {
+      display: inline-block; font-size: 0.63rem; font-weight: 800;
+      letter-spacing: 2px; color: var(--orange); text-transform: uppercase;
+      background: var(--orange-bg); padding: 3px 12px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+      font-weight: 900; line-height: 1.2; color: var(--dark);
+    }
+    .sec-title em { color: var(--orange); font-style: normal; }
+    .sec-desc { margin-top: 10px; font-size: 0.9rem; color: var(--gray); line-height: 1.9; }
+
+    /* ═══ 服務項目 ═══ */
+    #services { background: var(--white); }
+    .svc-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 500px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 820px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
+    .svc-card {
+      border-radius: var(--r-card); overflow: hidden;
+      border: 1.5px solid var(--border); background: var(--light);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .svc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+      border-color: var(--orange);
+    }
+    .svc-photo { overflow: hidden; aspect-ratio: 16/10; }
+    .svc-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .svc-card:hover .svc-photo img { transform: scale(1.06); }
+    .svc-body { padding: 20px; }
+    .svc-body h3 {
+      font-size: 1rem; font-weight: 800; color: var(--dark);
+      display: flex; align-items: center; gap: 7px; margin-bottom: 14px;
+    }
+    .svc-body ul { list-style: none; }
+    .svc-body li {
+      font-size: 0.84rem; color: var(--gray);
+      padding: 5px 0 5px 14px; position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .svc-body li:last-child { border: none; }
+    .svc-body li::before {
+      content: ""; position: absolute; left: 3px; top: 50%;
+      transform: translateY(-50%);
+      width: 4px; height: 4px; border-radius: 50%; background: var(--orange);
+    }
+
+    /* ═══ 四步驟 ═══ */
+    #process { background: var(--beige); }
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 500px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 820px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+    .step-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--r-card); padding: 28px 22px 24px;
+      position: relative; overflow: hidden;
+    }
+    .step-num {
+      position: absolute; top: 8px; right: 14px;
+      font-size: 5.5rem; font-weight: 900; color: var(--border);
+      line-height: 1; user-select: none; pointer-events: none;
+    }
+    .step-icon { font-size: 1.5rem; margin-bottom: 16px; position: relative; z-index: 1; }
+    .step-title { font-size: 1rem; font-weight: 800; color: var(--dark); margin-bottom: 6px; position: relative; z-index: 1; }
+    .step-desc { font-size: 0.84rem; color: var(--gray); line-height: 1.8; position: relative; z-index: 1; }
+
+    /* ═══ 收費菜單（圖片卡片版）═══ */
+    #pricing { background: var(--light); }
+    .price-grid {
+      display: grid; grid-template-columns: 1fr; gap: 20px;
+    }
+    @media (min-width: 620px) { .price-grid { grid-template-columns: repeat(2, 1fr); } }
+    .price-card {
+      border: 1.5px solid var(--border); border-radius: var(--r-card);
+      overflow: hidden; background: var(--white);
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+    .price-card:hover {
+      border-color: var(--orange);
+      box-shadow: 0 8px 32px rgba(249,115,22,0.09);
+    }
+    .price-card-photo { aspect-ratio: 16/9; overflow: hidden; background: var(--beige); }
+    .price-card-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.5s;
+    }
+    .price-card:hover .price-card-photo img { transform: scale(1.04); }
+    .price-card-body { padding: 20px 22px 22px; }
+    .price-cat-title {
+      font-size: 1rem; font-weight: 900; color: var(--dark);
+      display: flex; align-items: center; gap: 7px; margin-bottom: 4px;
+    }
+    .price-cat-desc { font-size: 0.8rem; color: var(--gray); margin-bottom: 16px; line-height: 1.6; }
+    .price-divider { height: 1px; background: var(--border); margin-bottom: 12px; }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 9px 0; border-bottom: 1px dashed var(--border);
+    }
+    .price-row:last-child { border: none; padding-bottom: 0; }
+    .price-item-name { font-size: 0.9rem; color: var(--dark); }
+    .price-item-name small { display: block; font-size: 0.72rem; color: var(--gray); margin-top: 1px; }
+    .price-item-val {
+      font-size: 0.92rem; font-weight: 800; color: var(--orange);
+      white-space: nowrap; margin-left: 12px;
+    }
+    .price-item-val.onsite {
+      font-weight: 600; color: var(--gray); font-size: 0.8rem;
+      background: var(--beige); padding: 2px 10px; border-radius: 999px;
+    }
+    .price-note-block {
+      background: var(--orange-bg); border-radius: var(--r-card);
+      padding: 20px 24px; margin-top: 28px;
+      font-size: 0.85rem; line-height: 2.1; color: var(--gray);
+    }
+    .price-note-block strong { color: var(--dark); font-weight: 700; }
+
+    /* ═══ 夜間急件 ═══ */
+    #night { background: #1E1A16; padding: 80px 24px; }
+    #night .sec-inner { max-width: 1040px; margin: 0 auto; }
+    #night .sec-label { background: rgba(249,115,22,0.15); color: var(--orange); }
+    #night .sec-title { color: var(--white); }
+    #night .sec-desc { color: #9CA3AF; }
+    .night-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 14px; max-width: 500px; margin: 0 auto 24px;
+    }
+    @media (min-width: 420px) { .night-grid { grid-template-columns: repeat(3, 1fr); } }
+    .night-card {
+      background: #2A2520; border: 1px solid #3A322A;
+      border-radius: var(--r-card); padding: 28px 16px; text-align: center;
+      transition: border-color 0.2s;
+    }
+    .night-card:hover { border-color: var(--orange); }
+    .nc-emoji { font-size: 1.5rem; margin-bottom: 10px; }
+    .nc-time  { font-size: 0.72rem; color: #9CA3AF; margin-bottom: 8px; }
+    .nc-price { font-size: 1.05rem; font-weight: 900; color: white; }
+    .nc-price em { color: var(--orange); font-style: normal; }
+    .nc-note  { font-size: 0.72rem; color: #6B7280; margin-top: 5px; }
+    .night-tip { text-align: center; font-size: 0.8rem; color: #6B7280; }
+
+    /* ═══ 作品集 ═══ */
+    #portfolio { background: var(--beige); }
+    .gallery { columns: 2; column-gap: 10px; }
+    @media (min-width: 600px) { .gallery { columns: 3; } }
+    .gallery-item {
+      break-inside: avoid; border-radius: var(--r-card); overflow: hidden;
+      position: relative; margin-bottom: 10px; cursor: pointer;
+    }
+    .gallery-item img { width: 100%; display: block; transition: transform 0.5s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.6));
+      padding: 36px 12px 10px;
+      color: white; font-size: 0.72rem; font-weight: 600;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-label { opacity: 1; }
+    .gallery-more { text-align: center; margin-top: 36px; }
+    .gallery-more a {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--dark); color: var(--dark);
+      padding: 13px 32px; border-radius: var(--r-btn);
+      font-size: 0.84rem; font-weight: 800;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .gallery-more a:hover { background: var(--dark); color: white; }
+
+    /* ═══ 短影片 ═══ */
+    #videos { background: var(--white); }
+    .video-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    @media (min-width: 500px) { .video-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 760px) { .video-grid { grid-template-columns: repeat(5, 1fr); } }
+    .video-card {
+      border-radius: var(--r-card); overflow: hidden;
+      background: var(--dark); text-decoration: none; display: block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+    .video-thumb { position: relative; aspect-ratio: 9/16; overflow: hidden; background: #111; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    .video-card:hover .video-thumb img { transform: scale(1.04); }
+    .video-play-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.2); transition: background 0.2s;
+    }
+    .video-card:hover .video-play-overlay { background: rgba(0,0,0,0.05); }
+    .play-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.88);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; padding-left: 3px;
+    }
+    .video-title {
+      padding: 10px 12px 12px; font-size: 0.72rem; font-weight: 700; color: white;
+      line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .video-more { text-align: center; margin-top: 32px; }
+    .video-more a {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--dark); color: var(--dark);
+      padding: 13px 32px; border-radius: var(--r-btn);
+      font-size: 0.84rem; font-weight: 800;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .video-more a:hover { background: var(--dark); color: white; }
+
+    /* ═══ 聯絡 CTA ═══ */
+    #contact {
+      background: var(--orange);
+      padding: 88px 28px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    #contact::before {
+      content: ""; position: absolute;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      top: -120px; right: -100px; pointer-events: none;
+    }
+    #contact::after {
+      content: ""; position: absolute;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      bottom: -80px; left: -60px; pointer-events: none;
+    }
+    .contact-inner { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; }
+    #contact h2 {
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      font-weight: 900; color: white; line-height: 1.25; margin-bottom: 12px;
+    }
+    #contact .contact-sub {
+      color: rgba(255,255,255,0.82); font-size: 0.9rem; margin-bottom: 32px; line-height: 1.9;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-row a {
+      padding: 14px 32px; border-radius: var(--r-btn);
+      font-size: 0.9rem; font-weight: 800; text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .cta-row a:hover { transform: translateY(-2px); opacity: 0.9; }
+    .cta-call { background: white; color: var(--orange); }
+    .cta-line  { background: var(--green); color: white; }
+    .contact-meta { margin-top: 18px; font-size: 0.72rem; color: rgba(255,255,255,0.55); }
+
+    /* ═══ Footer ═══ */
+    footer {
+      background: var(--dark); color: #666;
+      text-align: center; padding: 28px 20px;
+      font-size: 0.8rem; line-height: 2.4;
+    }
+    footer a { color: #888; text-decoration: none; }
+    footer a:hover { color: var(--orange); }
+
+    /* ═══ 手機底部固定列 ═══ */
+    .mobile-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 400;
+      background: white; border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    }
+    .mobile-bar-inner { display: grid; grid-template-columns: 1fr 1fr; }
+    .mb-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 15px 12px; font-size: 0.88rem; font-weight: 800;
+      text-decoration: none; transition: opacity 0.15s;
+    }
+    .mb-btn:hover { opacity: 0.85; }
+    .mb-call { background: var(--orange); color: white; }
+    .mb-line  { background: var(--green); color: white; }
+    @media (max-width: 740px) {
+      .mobile-bar { display: block; }
+      body { padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ 導覽列 ══ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-logo">🔧</div>
+      <div>
+        <div class="nav-brand-name">阿弘師傅</div>
+        <span class="nav-brand-sub">台南山區居家修繕</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">服務項目</a></li>
+      <li><a href="#process">服務流程</a></li>
+      <li><a href="#pricing">收費參考</a></li>
+      <li><a href="#night">夜間急件</a></li>
+      <li><a href="#portfolio">施工案例</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:0932745688" class="nav-btn nav-call">📞 免費估價</a>
+      <a href="https://line.me/ti/p/0932745688" class="nav-btn nav-line">LINE</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="選單">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- 手機選單 -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" class="mm-link">服務項目</a>
+  <a href="#process" class="mm-link">服務流程</a>
+  <a href="#pricing" class="mm-link">收費參考</a>
+  <a href="#night" class="mm-link">夜間急件</a>
+  <a href="#portfolio" class="mm-link">施工案例</a>
+  <a href="tel:0932745688" class="mm-call">📞 0932-745-688 免費估價</a>
+</div>
+
+<!-- ══ Hero ══ -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">📍 玉井在地師傅・台南山區到府</div>
+      <h1>居家修繕<br>找<em>阿弘師傅</em><br>就對了</h1>
+      <p class="hero-desc">
+        水電・冷氣・木工・油漆，五大服務一人全包<br>
+        當天到府，收費透明，直接與師傅本人聯絡
+      </p>
+      <div class="hero-tags">
+        <span class="htag">⚡ 當天到府</span>
+        <span class="htag">💰 收費透明</span>
+        <span class="htag hot">🌙 夜間急件也接</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="tel:0932745688" class="hcta hcta-o">📞 免費到府估價</a>
+        <a href="https://line.me/ti/p/0932745688" class="hcta hcta-g">LINE 傳照片詢問</a>
+      </div>
+      <p class="hero-fine">LINE ID 同電話・小案也接・免費諮詢</p>
+    </div>
+    <div class="hero-img">
+      <img src="images/p56.jpg" alt="阿弘師傅施工案例 — 電箱配線施工">
+    </div>
+  </div>
+</div>
+
+<!-- ══ 數字條 ══ -->
+<div class="statsbar">
+  <div class="stat-item">
+    <div class="stat-n"><em>5</em> 大</div>
+    <div class="stat-l">服務項目</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-n">當天</div>
+    <div class="stat-l">到府處理</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-n"><em>24</em>H</div>
+    <div class="stat-l">急件可接</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-n">免費</div>
+    <div class="stat-l">到府估價</div>
+  </div>
+</div>
+
+<!-- ══ 服務項目 ══ -->
+<section class="sec" id="services">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <span class="sec-label">Services</span>
+      <h2 class="sec-title">五大服務<em>一人全包</em></h2>
+      <p class="sec-desc">不用另外找人，一通電話，所有修繕需求都能搞定</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-photo"><img src="images/p27.jpg" alt="水路維修"></div>
+        <div class="svc-body">
+          <h3>💧 水路維修</h3>
+          <ul>
+            <li>水龍頭・蓮蓬頭更換</li>
+            <li>三角凡而・排水零件更換</li>
+            <li>馬桶水箱零件・疏通</li>
+            <li>明管漏水・水管漏水查修</li>
+            <li>熱水器安裝・更換</li>
+            <li>抽水馬達・水塔浮球更換</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-photo"><img src="images/p49.jpg" alt="電路維修"></div>
+        <div class="svc-body">
+          <h3>⚡ 電路維修</h3>
+          <ul>
+            <li>燈具安裝・更換</li>
+            <li>插座・開關更換</li>
+            <li>浴室排風扇更換</li>
+            <li>跳電・無電故障檢查</li>
+            <li>電箱整理・新增迴路</li>
+            <li>電線抽換・重新配線</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-photo"><img src="images/p45.jpg" alt="冷氣"></div>
+        <div class="svc-body">
+          <h3>❄️ 冷氣</h3>
+          <ul>
+            <li>冷氣安裝・移機</li>
+            <li>冷氣清洗保養</li>
+            <li>電源配線施作</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-photo"><img src="images/p26.jpg" alt="木工修繕"></div>
+        <div class="svc-body">
+          <h3>🪵 木工修繕</h3>
+          <ul>
+            <li>門窗調整・門鎖更換</li>
+            <li>傢俱修繕・層板</li>
+            <li>電視架・冷氣架安裝</li>
+            <li>壁掛安裝</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-photo"><img src="images/p25.jpg" alt="油漆"></div>
+        <div class="svc-body">
+          <h3>🖌️ 油漆</h3>
+          <ul>
+            <li>牆面補漆・局部粉刷</li>
+            <li>天花板油漆</li>
+            <li>室內全室油漆</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 服務流程 ══ -->
+<section class="sec" id="process">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <span class="sec-label">Process</span>
+      <h2 class="sec-title">簡單<em>四個步驟</em></h2>
+      <p class="sec-desc">LINE 傳照片也行，說清楚問題就能快速安排</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📱</div>
+        <div class="step-title">來電或 LINE</div>
+        <div class="step-desc">描述問題，或直接傳照片，最快速</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🏠</div>
+        <div class="step-title">到府評估</div>
+        <div class="step-desc">當天或隔天到場，現場確認狀況</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">確認報價</div>
+        <div class="step-desc">現場報價，同意後才開始施工</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">完工驗收</div>
+        <div class="step-desc">當面確認成果，滿意再付款</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 收費起跳菜單 ══ -->
+<section class="sec" id="pricing">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <span class="sec-label">Pricing</span>
+      <h2 class="sec-title">收費<em>起跳菜單</em></h2>
+      <p class="sec-desc">公開透明，現場確認後報價，同意才施工</p>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card">
+        <div class="price-card-photo">
+          <img src="images/p37.jpg" alt="水路維修">
+        </div>
+        <div class="price-card-body">
+          <div class="price-cat-title">💧 水路維修</div>
+          <div class="price-cat-desc">水龍頭、馬桶、水管、熱水器各類問題皆可處理</div>
+          <div class="price-divider"></div>
+          <div class="price-row">
+            <div class="price-item-name">蓮蓬頭、淋浴軟管更換</div>
+            <div class="price-item-val">$600 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">三角凡而更換</div>
+            <div class="price-item-val">$500 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">水龍頭更換<small>含材料費</small></div>
+            <div class="price-item-val">$2,000 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">洗手台排水零件更換</div>
+            <div class="price-item-val">$500 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">馬桶水箱零件更換</div>
+            <div class="price-item-val">$800 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">馬桶堵塞疏通</div>
+            <div class="price-item-val">$1,500 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">明管接頭漏水處理</div>
+            <div class="price-item-val">$800 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">洗手台排水管更換</div>
+            <div class="price-item-val">$500 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">馬桶安裝、更換</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">抽水、加壓馬達更換</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">水塔浮球更換</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">水管漏水查修</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">熱水器安裝、更換</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-card-photo">
+          <img src="images/p49.jpg" alt="電路維修">
+        </div>
+        <div class="price-card-body">
+          <div class="price-cat-title">⚡ 電路維修</div>
+          <div class="price-cat-desc">燈具安裝、插座開關更換、跳電處理及配線施工</div>
+          <div class="price-divider"></div>
+          <div class="price-row">
+            <div class="price-item-name">電燈開關更換</div>
+            <div class="price-item-val">$800 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">電源插座更換</div>
+            <div class="price-item-val">$800 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">燈具安裝、更換</div>
+            <div class="price-item-val">$800 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">浴室排風扇更換</div>
+            <div class="price-item-val">$1,000 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">無熔絲開關更換</div>
+            <div class="price-item-val">$800 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">跳電、無電故障檢查</div>
+            <div class="price-item-val">$800 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">新增電源插座</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">電器專用迴路配置</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">電箱整理、更換</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">電線抽換、重新配線</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-card-photo">
+          <img src="images/p53.jpg" alt="冷氣">
+        </div>
+        <div class="price-card-body">
+          <div class="price-cat-title">❄️ 冷氣</div>
+          <div class="price-cat-desc">冷氣安裝、移機、清洗保養及相關配線</div>
+          <div class="price-divider"></div>
+          <div class="price-row">
+            <div class="price-item-name">冷氣清洗保養</div>
+            <div class="price-item-val">$1,500 起</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">冷氣安裝・移機</div>
+            <div class="price-item-val">起跳 $2,500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-card-photo">
+          <img src="images/p04.jpg" alt="木工油漆">
+        </div>
+        <div class="price-card-body">
+          <div class="price-cat-title">🪵 木工・🖌️ 油漆</div>
+          <div class="price-cat-desc">木工小修、傢俱修繕、牆面補漆及局部油漆</div>
+          <div class="price-divider"></div>
+          <div class="price-row">
+            <div class="price-item-name">木工小修</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+          <div class="price-row">
+            <div class="price-item-name">牆面補漆</div>
+            <div class="price-item-val onsite">現場報價</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="price-note-block">
+      <strong>以上價格除特別標示含料外，皆為基本施工工資，材料費另計。</strong><br>
+      實際費用依設備規格、施工環境及現場狀況調整，確認報價後才施工。<br>
+      玉井市區出差費免收｜偏遠地區酌收出差費（來電詢問）<br>
+      深夜（22:00 後）加收 $500 起｜18:00–22:00 正常收費不加價
+    </div>
+  </div>
+</section>
+
+<!-- ══ 夜間急件 ══ -->
+<section id="night">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <span class="sec-label">Emergency</span>
+      <h2 class="sec-title">🌙 夜間急件<em>也接</em></h2>
+      <p class="sec-desc">半夜漏水跳電？不用等到天亮，來電詢問</p>
+    </div>
+    <div class="night-grid">
+      <div class="night-card">
+        <div class="nc-emoji">☀️</div>
+        <div class="nc-time">08:00 – 18:00</div>
+        <div class="nc-price">正常收費</div>
+        <div class="nc-note">白天正常</div>
+      </div>
+      <div class="night-card">
+        <div class="nc-emoji">🌆</div>
+        <div class="nc-time">18:00 – 22:00</div>
+        <div class="nc-price"><em>不加價</em></div>
+        <div class="nc-note">晚上也正常收費</div>
+      </div>
+      <div class="night-card">
+        <div class="nc-emoji">🌙</div>
+        <div class="nc-time">22:00 以後</div>
+        <div class="nc-price"><em>+$500</em> 起</div>
+        <div class="nc-note">深夜急件</div>
+      </div>
+    </div>
+    <p class="night-tip">加收費用依現場狀況調整・來電先詢問</p>
+  </div>
+</section>
+
+<!-- ══ 作品集精選 ══ -->
+<section class="sec" id="portfolio">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <span class="sec-label">Portfolio</span>
+      <h2 class="sec-title">真實<em>施工案例</em></h2>
+      <p class="sec-desc">每一件都親手完成，施工前後看得到差異</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="images/p20.jpg" alt="水塔清洗前">
+        <div class="gallery-label">水塔清洗 — 施工前</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/p21.jpg" alt="水塔清洗後">
+        <div class="gallery-label">水塔清洗 — 完工後</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/p27.jpg" alt="廚房水槽訂製">
+        <div class="gallery-label">廚房水槽訂製完工</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/p49.jpg" alt="配電盤整理後">
+        <div class="gallery-label">配電盤整理完工</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/p04.jpg" alt="居家小閣樓">
+        <div class="gallery-label">居家小閣樓訂製</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/p26.jpg" alt="木工隔間">
+        <div class="gallery-label">木工隔間製作</div>
+      </div>
+    </div>
+    <div class="gallery-more">
+      <a href="portfolio.html">查看全部 56 件施工案例 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 短影片 ══ -->
+<section class="sec" id="videos">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <span class="sec-label">Shorts</span>
+      <h2 class="sec-title">🎬 施工<em>短影片</em></h2>
+      <p class="sec-desc">實際工法解說，看影片了解更多</p>
+    </div>
+    <div class="video-grid">
+      <a class="video-card" href="https://www.youtube.com/shorts/NNUHRgK0rrg" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/NNUHRgK0rrg/hqdefault.jpg" alt="太陽能馬達更換" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">太陽能專用馬達更換</div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/shorts/80KiphobkQA" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/80KiphobkQA/hqdefault.jpg" alt="蚯蚓毀豪宅" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">千萬豪宅卻被蚯蚓給毀了？！</div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/shorts/RKB07VQ3T7U" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/RKB07VQ3T7U/hqdefault.jpg" alt="工業風娃娃機店" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">廢墟變身高質感工業風娃娃機店</div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/shorts/OBnaYm_w2Uw" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/OBnaYm_w2Uw/hqdefault.jpg" alt="無線開關" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">配線不良？試試無線開關</div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/shorts/zNZ058a2zLI" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/zNZ058a2zLI/hqdefault.jpg" alt="水龍頭水變小" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">水龍頭水變小？三分鐘省千元</div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/shorts/ADknP-eLMIQ" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/ADknP-eLMIQ/hqdefault.jpg" alt="鐵皮屋包牆" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">鐵皮屋包牆怎麼抓水平？</div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/shorts/OTnsIhqOyI4" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/OTnsIhqOyI4/hqdefault.jpg" alt="洗手槽訂製" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">洗手槽訂製改造</div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/shorts/85EoCSCz75s" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/85EoCSCz75s/hqdefault.jpg" alt="美耐板桌面" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">美耐板防水桌面大改造</div>
+      </a>
+      <a class="video-card" href="https://www.youtube.com/shorts/MPSw3TqQokg" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/MPSw3TqQokg/hqdefault.jpg" alt="水電接線安全" loading="lazy">
+          <div class="video-play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-title">水電接線安全隱患必看</div>
+      </a>
+    </div>
+    <div class="video-more">
+      <a href="https://www.youtube.com/@siriur0702" target="_blank" rel="noopener">看更多影片 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 聯絡 CTA ══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <h2>有修繕需求？<br>直接找阿弘師傅</h2>
+    <p class="contact-sub">
+      台南山區鄉鎮皆可到府・小案也接<br>
+      LINE 傳照片也行，快速回覆
+    </p>
+    <div class="cta-row">
+      <a href="tel:0932745688" class="cta-call">📞 0932-745-688</a>
+      <a href="https://line.me/ti/p/0932745688" class="cta-line">💬 LINE 諮詢</a>
+    </div>
+    <p class="contact-meta">LINE ID 同電話號碼・免費到府估價</p>
+  </div>
+</section>
+
+<!-- ══ Footer ══ -->
+<footer>
+  <p>阿弘師傅 居家修繕｜台南山區到府服務</p>
+  <p>
+    <a href="tel:0932745688">0932-745-688</a>
+    ｜
+    <a href="https://line.me/ti/p/0932745688">LINE 聯絡</a>
+  </p>
+</footer>
+
+<!-- ══ 手機底部固定列 ══ -->
+<div class="mobile-bar">
+  <div class="mobile-bar-inner">
+    <a href="tel:0932745688" class="mb-btn mb-call">📞 電話聯絡</a>
+    <a href="https://line.me/ti/p/0932745688" class="mb-btn mb-line">💬 LINE 詢問</a>
+  </div>
+</div>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mm-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
