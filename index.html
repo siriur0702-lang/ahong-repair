@@ -13,15 +13,15 @@
     :root {
       --orange:    #F97316;
       --orange-bg: #FFF0E5;
-      --dark:      #292929;
-      --text:      #292929;
+      --dark:      #292524;
+      --text:      #292524;
       --gray:      #77736D;
-      --light:     #FFFCF7;
+      --light:     #FDFBF8;
       --beige:     #F5F1EA;
-      --border:    #EAE4D8;
+      --border:    #E8E2D6;
       --white:     #FFFFFF;
       --green:     #06C755;
-      --r-card:    12px;
+      --r-card:    14px;
       --r-btn:     10px;
     }
     html { scroll-behavior: smooth; }
@@ -132,20 +132,23 @@
       .hero { grid-template-columns: 1fr; padding: 36px 24px 48px; gap: 32px; }
     }
     .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
-      color: var(--orange); background: var(--orange-bg);
-      padding: 5px 14px; border-radius: 999px; margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5px;
+      color: var(--gray); margin-bottom: 18px;
+    }
+    .hero-eyebrow::before {
+      content: ""; display: inline-block;
+      width: 20px; height: 1.5px; background: var(--orange); border-radius: 2px;
     }
     .hero h1 {
-      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-size: clamp(2.2rem, 6.5vw, 3.6rem);
       font-weight: 900; color: var(--dark);
-      line-height: 1.18; letter-spacing: -0.5px;
+      line-height: 1.12; letter-spacing: -1px;
     }
     .hero h1 em { color: var(--orange); font-style: normal; }
     .hero-desc {
-      margin-top: 16px; font-size: 0.95rem; color: var(--gray);
-      line-height: 1.9;
+      margin-top: 20px; font-size: 0.93rem; color: var(--gray);
+      line-height: 2.0; border-top: 1px solid var(--border); padding-top: 20px;
     }
     .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
     .htag {
@@ -197,8 +200,10 @@
 
     /* ═══ 通用 Section ═══ */
     .sec { padding: 80px 24px; }
+    @media (max-width: 480px) { .sec { padding: 56px 20px; } }
     .sec-inner { max-width: 1040px; margin: 0 auto; }
     .sec-hd { margin-bottom: 48px; }
+    @media (max-width: 480px) { .sec-hd { margin-bottom: 32px; } }
     .sec-label {
       display: inline-block; font-size: 0.63rem; font-weight: 800;
       letter-spacing: 2px; color: var(--orange); text-transform: uppercase;
@@ -219,31 +224,33 @@
     @media (min-width: 820px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
     .svc-card {
       border-radius: var(--r-card); overflow: hidden;
-      border: 1.5px solid var(--border); background: var(--light);
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      border: 1px solid var(--border); background: var(--white);
+      transition: border-color 0.2s;
     }
-    .svc-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.07);
-      border-color: var(--orange);
-    }
-    .svc-photo { overflow: hidden; aspect-ratio: 16/10; }
-    .svc-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-    .svc-card:hover .svc-photo img { transform: scale(1.06); }
-    .svc-body { padding: 20px; }
+    .svc-card:hover { border-color: var(--orange); }
+    .svc-photo { overflow: hidden; aspect-ratio: 3/2; }
+    .svc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+    .svc-card:hover .svc-photo img { transform: scale(1.04); }
+    .svc-body { padding: 20px 22px 24px; }
     .svc-body h3 {
-      font-size: 1rem; font-weight: 800; color: var(--dark);
-      display: flex; align-items: center; gap: 7px; margin-bottom: 14px;
+      font-size: 0.95rem; font-weight: 800; color: var(--dark);
+      margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 2px solid var(--orange);
+      display: block;
+    }
+    .svc-body > p {
+      font-size: 0.82rem; color: var(--gray); line-height: 1.75;
+      margin-bottom: 12px;
     }
     .svc-body ul { list-style: none; }
     .svc-body li {
-      font-size: 0.84rem; color: var(--gray);
-      padding: 5px 0 5px 14px; position: relative;
+      font-size: 0.83rem; color: var(--gray);
+      padding: 6px 0 6px 14px; position: relative;
       border-bottom: 1px solid var(--border);
     }
-    .svc-body li:last-child { border: none; }
+    .svc-body li:last-child { border: none; padding-bottom: 0; }
     .svc-body li::before {
-      content: ""; position: absolute; left: 3px; top: 50%;
+      content: ""; position: absolute; left: 2px; top: 50%;
       transform: translateY(-50%);
       width: 4px; height: 4px; border-radius: 50%; background: var(--orange);
     }
@@ -288,26 +295,34 @@
       transition: transform 0.5s;
     }
     .price-card:hover .price-card-photo img { transform: scale(1.04); }
-    .price-card-body { padding: 20px 22px 22px; }
+    .price-card-body { padding: 20px 20px 22px; }
     .price-cat-title {
-      font-size: 1rem; font-weight: 900; color: var(--dark);
-      display: flex; align-items: center; gap: 7px; margin-bottom: 4px;
+      font-size: 0.95rem; font-weight: 900; color: var(--dark);
+      margin-bottom: 4px; padding-bottom: 10px;
+      border-bottom: 2px solid var(--orange);
     }
-    .price-cat-desc { font-size: 0.8rem; color: var(--gray); margin-bottom: 16px; line-height: 1.6; }
-    .price-divider { height: 1px; background: var(--border); margin-bottom: 12px; }
+    .price-cat-desc { font-size: 0.8rem; color: var(--gray); margin: 10px 0 14px; line-height: 1.65; }
+    .price-divider { display: none; }
     .price-row {
-      display: flex; justify-content: space-between; align-items: baseline;
-      padding: 9px 0; border-bottom: 1px dashed var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border);
     }
     .price-row:last-child { border: none; padding-bottom: 0; }
-    .price-item-name { font-size: 0.9rem; color: var(--dark); }
-    .price-item-name small { display: block; font-size: 0.72rem; color: var(--gray); margin-top: 1px; }
+    .price-item-name {
+      font-size: 0.87rem; color: var(--dark); flex: 1; min-width: 0;
+      line-height: 1.5;
+    }
+    .price-item-name small {
+      display: inline; font-size: 0.7rem; color: var(--orange);
+      background: var(--orange-bg); padding: 1px 6px; border-radius: 4px;
+      margin-left: 5px; font-weight: 600; white-space: nowrap;
+    }
     .price-item-val {
-      font-size: 0.92rem; font-weight: 800; color: var(--orange);
-      white-space: nowrap; margin-left: 12px;
+      font-size: 0.9rem; font-weight: 800; color: var(--orange);
+      white-space: nowrap; flex-shrink: 0;
     }
     .price-item-val.onsite {
-      font-weight: 600; color: var(--gray); font-size: 0.8rem;
+      font-weight: 500; color: var(--gray); font-size: 0.8rem;
       background: var(--beige); padding: 2px 10px; border-radius: 999px;
     }
     .price-note-block {
@@ -356,20 +371,25 @@
 
     /* ═══ 作品集 ═══ */
     #portfolio { background: var(--beige); }
-    .gallery { columns: 2; column-gap: 10px; }
-    @media (min-width: 600px) { .gallery { columns: 3; } }
-    .gallery-item {
-      break-inside: avoid; border-radius: var(--r-card); overflow: hidden;
-      position: relative; margin-bottom: 10px; cursor: pointer;
+    .gallery {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
     }
-    .gallery-item img { width: 100%; display: block; transition: transform 0.5s; }
-    .gallery-item:hover img { transform: scale(1.05); }
+    @media (min-width: 600px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+    .gallery-item {
+      border-radius: var(--r-card); overflow: hidden;
+      position: relative; aspect-ratio: 4/3; cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
     .gallery-label {
       position: absolute; bottom: 0; left: 0; right: 0;
-      background: linear-gradient(transparent, rgba(0,0,0,0.6));
-      padding: 36px 12px 10px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.55));
+      padding: 28px 12px 10px;
       color: white; font-size: 0.72rem; font-weight: 600;
-      opacity: 0; transition: opacity 0.3s;
+      opacity: 0; transition: opacity 0.25s;
     }
     .gallery-item:hover .gallery-label { opacity: 1; }
     .gallery-more { text-align: center; margin-top: 36px; }
@@ -429,21 +449,8 @@
     #contact {
       background: var(--orange);
       padding: 88px 28px; text-align: center;
-      position: relative; overflow: hidden;
     }
-    #contact::before {
-      content: ""; position: absolute;
-      width: 400px; height: 400px; border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-      top: -120px; right: -100px; pointer-events: none;
-    }
-    #contact::after {
-      content: ""; position: absolute;
-      width: 260px; height: 260px; border-radius: 50%;
-      background: rgba(255,255,255,0.05);
-      bottom: -80px; left: -60px; pointer-events: none;
-    }
-    .contact-inner { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; }
+    .contact-inner { max-width: 480px; margin: 0 auto; }
     #contact h2 {
       font-size: clamp(1.8rem, 6vw, 2.5rem);
       font-weight: 900; color: white; line-height: 1.25; margin-bottom: 12px;
@@ -536,16 +543,16 @@
 <div class="hero-wrap">
   <div class="hero">
     <div class="hero-text">
-      <div class="hero-eyebrow">📍 玉井在地師傅・台南山區到府服務</div>
+      <div class="hero-eyebrow">玉井在地師傅・台南山區到府服務</div>
       <h1>居家修繕大小事<br>找<em>阿弘師傅</em>就對了</h1>
       <p class="hero-desc">
         水電・冷氣・木工・油漆・家具組裝<br><br>
         從家中漏水、跳電，到木工油漆、網購家具組裝及各式設備安裝，直接與師傅聯絡，確認報價後再施工。
       </p>
       <div class="hero-tags">
-        <span class="htag">💬 快速回覆</span>
-        <span class="htag">💰 收費透明</span>
-        <span class="htag hot">🌙 夜間急件歡迎來電</span>
+        <span class="htag">快速回覆</span>
+        <span class="htag">收費透明</span>
+        <span class="htag hot">夜間急件歡迎來電</span>
       </div>
       <div class="hero-ctas">
         <a href="tel:0932745688" class="hcta hcta-o">📞 電話聯絡</a>
@@ -591,7 +598,7 @@
       <div class="svc-card">
         <div class="svc-photo"><img src="images/p27.jpg" alt="水路維修"></div>
         <div class="svc-body">
-          <h3>💧 水路維修</h3>
+          <h3>水路維修</h3>
           <ul>
             <li>水龍頭、衛浴零件更換</li>
             <li>馬桶維修及疏通</li>
@@ -605,7 +612,7 @@
       <div class="svc-card">
         <div class="svc-photo"><img src="images/p49.jpg" alt="電路維修"></div>
         <div class="svc-body">
-          <h3>⚡ 電路維修</h3>
+          <h3>電路維修</h3>
           <ul>
             <li>燈具安裝、更換</li>
             <li>開關、插座更換</li>
@@ -619,7 +626,7 @@
       <div class="svc-card">
         <div class="svc-photo"><img src="images/p45.jpg" alt="冷氣清洗與保養"></div>
         <div class="svc-body">
-          <h3>❄️ 冷氣清洗與保養</h3>
+          <h3>冷氣清洗與保養</h3>
           <ul>
             <li>分離式冷氣清洗保養</li>
             <li>冷氣排水管清理</li>
@@ -631,7 +638,7 @@
       <div class="svc-card">
         <div class="svc-photo"><img src="images/p26.jpg" alt="木工修繕"></div>
         <div class="svc-body">
-          <h3>🪵 木工修繕</h3>
+          <h3>木工修繕</h3>
           <ul>
             <li>門片、門框調整</li>
             <li>門鎖及五金更換</li>
@@ -645,7 +652,7 @@
       <div class="svc-card">
         <div class="svc-photo"><img src="images/p25.jpg" alt="油漆工程"></div>
         <div class="svc-body">
-          <h3>🖌️ 油漆工程</h3>
+          <h3>油漆工程</h3>
           <ul>
             <li>牆面局部補漆</li>
             <li>牆面裂縫修補</li>
@@ -659,7 +666,7 @@
       <div class="svc-card">
         <div class="svc-photo"><img src="images/p46.jpg" alt="家具組裝・設備安裝"></div>
         <div class="svc-body">
-          <h3>📦 家具組裝・設備安裝</h3>
+          <h3>家具組裝・設備安裝</h3>
           <p style="font-size:0.82rem;color:var(--gray);margin-bottom:12px;line-height:1.7;">網購家具買回來不會裝？沒有工具、不敢鑽牆？從淘寶、蝦皮到 IKEA，各式家具組裝及居家設備安裝，交給阿弘師傅處理。</p>
           <ul>
             <li>淘寶、蝦皮、IKEA 家具組裝</li>
@@ -727,7 +734,7 @@
           <img src="images/p37.jpg" alt="水路維修">
         </div>
         <div class="price-card-body">
-          <div class="price-cat-title">💧 水路維修</div>
+          <div class="price-cat-title">水路維修</div>
           <div class="price-cat-desc">水龍頭、馬桶、水管、熱水器各類問題皆可處理</div>
           <div class="price-divider"></div>
           <div class="price-row">
@@ -735,11 +742,11 @@
             <div class="price-item-val">$600 起</div>
           </div>
           <div class="price-row">
-            <div class="price-item-name">三角凡而更換</div>
+            <div class="price-item-name">止水閥（三角凡爾）更換</div>
             <div class="price-item-val">$500 起</div>
           </div>
           <div class="price-row">
-            <div class="price-item-name">水龍頭更換<small>含材料費</small></div>
+            <div class="price-item-name">水龍頭更換<small>含基本款材料</small></div>
             <div class="price-item-val">$2,000 起</div>
           </div>
           <div class="price-row">
@@ -790,7 +797,7 @@
           <img src="images/p49.jpg" alt="電路維修">
         </div>
         <div class="price-card-body">
-          <div class="price-cat-title">⚡ 電路維修</div>
+          <div class="price-cat-title">電路維修</div>
           <div class="price-cat-desc">燈具安裝、插座開關更換、跳電處理及配線施工</div>
           <div class="price-divider"></div>
           <div class="price-row">
@@ -814,7 +821,7 @@
             <div class="price-item-val">$800 起</div>
           </div>
           <div class="price-row">
-            <div class="price-item-name">跳電、無電故障檢查</div>
+            <div class="price-item-name">跳電、插座沒電檢查</div>
             <div class="price-item-val">$800 起</div>
           </div>
           <div class="price-row">
@@ -841,7 +848,7 @@
           <img src="images/p53.jpg" alt="冷氣清洗與保養">
         </div>
         <div class="price-card-body">
-          <div class="price-cat-title">❄️ 冷氣清洗與保養</div>
+          <div class="price-cat-title">冷氣清洗與保養</div>
           <div class="price-cat-desc">冷氣清洗保養、排水管清理及漏水處理</div>
           <div class="price-divider"></div>
           <div class="price-row">
@@ -868,7 +875,7 @@
           <img src="images/p26.jpg" alt="木工修繕">
         </div>
         <div class="price-card-body">
-          <div class="price-cat-title">🪵 木工修繕</div>
+          <div class="price-cat-title">木工修繕</div>
           <div class="price-cat-desc">門窗調整、傢俱修繕、層板、隔間及局部木作</div>
           <div class="price-divider"></div>
           <div class="price-row">
@@ -903,7 +910,7 @@
           <img src="images/p25.jpg" alt="油漆工程">
         </div>
         <div class="price-card-body">
-          <div class="price-cat-title">🖌️ 油漆工程</div>
+          <div class="price-cat-title">油漆工程</div>
           <div class="price-cat-desc">牆面補漆、裂縫修補、天花板及全室粉刷</div>
           <div class="price-divider"></div>
           <div class="price-row">
@@ -938,7 +945,7 @@
           <img src="images/p46.jpg" alt="家具組裝・設備安裝">
         </div>
         <div class="price-card-body">
-          <div class="price-cat-title">📦 家具組裝・設備安裝</div>
+          <div class="price-cat-title">家具組裝・設備安裝</div>
           <div class="price-cat-desc">淘寶、蝦皮、IKEA 各式家具組裝及居家設備安裝<br><small style="color:var(--gray)">提供商品照片、尺寸或購買連結，即可透過 LINE 初步詢價</small></div>
           <div class="price-divider"></div>
           <div class="price-row">
