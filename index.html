@@ -469,6 +469,57 @@
     .cta-line  { background: var(--green); color: white; }
     .contact-meta { margin-top: 18px; font-size: 0.72rem; color: rgba(255,255,255,0.55); }
 
+    /* ═══ 電子名片 ═══ */
+    .ecard-wrap {
+      margin-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 28px;
+    }
+    .ecard-desc {
+      font-size: 0.82rem; color: rgba(255,255,255,0.55);
+      margin-bottom: 14px;
+    }
+    .ecard-thumb {
+      display: inline-block; cursor: pointer; border-radius: 10px;
+      overflow: hidden; max-width: 280px; width: 100%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .ecard-thumb:hover { transform: scale(1.02); box-shadow: 0 6px 28px rgba(0,0,0,0.55); }
+    .ecard-thumb img { width: 100%; display: block; }
+    .ecard-actions {
+      display: flex; justify-content: center; gap: 10px;
+      margin-top: 16px; flex-wrap: wrap;
+    }
+    .ecard-btn {
+      padding: 9px 20px; border-radius: 8px; border: none;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: opacity 0.15s;
+      text-decoration: none; display: inline-block;
+    }
+    .ecard-btn:hover { opacity: 0.85; }
+    .ecard-btn-save { background: white; color: var(--dark); }
+    .ecard-btn-share { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+
+    /* 名片 Lightbox */
+    .ecard-lightbox {
+      display: none; position: fixed; inset: 0; z-index: 900;
+      background: rgba(0,0,0,0.88);
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .ecard-lightbox.open { display: flex; }
+    .ecard-lightbox img {
+      max-width: 100%; max-height: 90vh;
+      border-radius: 10px; box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    }
+    .ecard-lb-close {
+      position: absolute; top: 16px; right: 20px;
+      font-size: 2rem; color: white; cursor: pointer;
+      line-height: 1; background: none; border: none;
+      font-family: inherit;
+    }
+
     /* ═══ Footer ═══ */
     footer {
       background: var(--dark); color: #666;
@@ -1145,8 +1196,26 @@
       <a href="https://line.me/ti/p/~siriur" class="cta-line">💬 LINE 諮詢</a>
     </div>
     <p class="contact-meta">LINE ID：siriur・預約到府估價</p>
+
+    <!-- 電子名片 -->
+    <div class="ecard-wrap">
+      <p class="ecard-desc">歡迎儲存名片，或分享給有居家修繕需求的親友。</p>
+      <div class="ecard-thumb" id="ecardThumb" title="點擊放大名片">
+        <img src="images/business-card.png" alt="阿弘師傅居家修繕服務名片">
+      </div>
+      <div class="ecard-actions">
+        <a class="ecard-btn ecard-btn-save" id="ecardSave" href="images/business-card.png" download="阿弘師傅名片.png">💾 儲存名片</a>
+        <button class="ecard-btn ecard-btn-share" id="ecardShare">📤 分享名片</button>
+      </div>
+    </div>
   </div>
 </section>
+
+<!-- 名片 Lightbox -->
+<div class="ecard-lightbox" id="ecardLightbox">
+  <button class="ecard-lb-close" id="ecardLbClose">✕</button>
+  <img src="images/business-card.png" alt="阿弘師傅居家修繕服務名片">
+</div>
 
 <!-- ══ Footer ══ -->
 <footer>
@@ -1179,6 +1248,37 @@ document.querySelectorAll('.mm-link').forEach(link => {
     mobileMenu.classList.remove('open');
   });
 });
+
+// 電子名片
+const lightbox = document.getElementById('ecardLightbox');
+document.getElementById('ecardThumb').addEventListener('click', () => lightbox.classList.add('open'));
+document.getElementById('ecardLbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+document.getElementById('ecardShare').addEventListener('click', async () => {
+  const cardUrl = location.origin + location.pathname.replace('index.html','') + 'images/business-card.png';
+  if (navigator.share) {
+    try {
+      const res = await fetch('images/business-card.png');
+      const blob = await res.blob();
+      const file = new File([blob], '阿弘師傅名片.png', { type: blob.type });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: '阿弘師傅居家修繕', text: '玉井在地師傅，台南各區到府服務' });
+        return;
+      }
+      await navigator.share({ title: '阿弘師傅居家修繕', text: '玉井在地師傅，台南各區到府服務', url: cardUrl });
+    } catch(e) { if (e.name !== 'AbortError') fallbackDownload(); }
+  } else {
+    fallbackDownload();
+  }
+});
+
+function fallbackDownload() {
+  const a = document.createElement('a');
+  a.href = 'images/business-card.png';
+  a.download = '阿弘師傅名片.png';
+  a.click();
+}
 </script>
 
 </body>
